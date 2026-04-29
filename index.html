@@ -301,13 +301,20 @@
     </div>
 
     <script>
-        function handleSubmit() {
+        async function handleSubmit() {
             var email = document.getElementById('emailInput').value.trim();
             if (!email || !email.includes('@')) {
                 document.getElementById('emailInput').style.borderColor = 'red';
                 return;
             }
             document.getElementById('emailInput').style.borderColor = '';
+            try {
+                await fetch('https://formspree.io/f/mwvagdkq', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                });
+            } catch (e) { }
             document.getElementById('successMsg').style.display = 'block';
             document.getElementById('emailInput').value = '';
             document.querySelector('.form-row').style.display = 'none';
