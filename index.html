@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PostFlow AI — LinkedIn Automation for Agencies</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            background: #fff;
+            color: #111;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #1a56db;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 1.5rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #555;
+            max-width: 480px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 8px;
+            max-width: 420px;
+            margin: 0 auto 0.75rem;
+        }
+
+        .form-row input[type=email] {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-row input[type=email]:focus {
+            border-color: #888;
+        }
+
+        .cta-btn {
+            padding: 10px 20px;
+            background: #111;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .cta-btn:hover {
+            background: #333;
+        }
+
+        .sub-note {
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .success-msg {
+            display: none;
+            text-align: center;
+            padding: 12px;
+            background: #e6f4ea;
+            color: #1e7e34;
+            border-radius: 8px;
+            max-width: 420px;
+            margin: 0 auto 0.75rem;
+            font-size: 14px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 0 1.5rem 2.5rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            padding: 0 1.5rem 2.5rem;
+        }
+
+        .feature-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 1.25rem 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .feat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            font-size: 16px;
+        }
+
+        .social {
+            padding: 0 1.5rem 2.5rem;
+        }
+
+        .social-title {
+            font-size: 13px;
+            color: #999;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .tcard {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .tcard p {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .tcard-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #e8f0fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #1a56db;
+            flex-shrink: 0;
+        }
+
+        .tcard-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .tcard-role {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero">
+        <div class="badge">Early access — 50% off</div>
+        <h1>LinkedIn posts for all your clients,<br>on autopilot</h1>
+        <p>PostFlow AI writes and schedules LinkedIn posts for your agency clients every day. Connect once, and it runs
+            forever — no copy-pasting, no manual work.</p>
+        <div class="form-row">
+            <input type="email" id="emailInput" placeholder="your@email.com" />
+            <button class="cta-btn" onclick="handleSubmit()">Get early access</button>
+        </div>
+        <div class="success-msg" id="successMsg">You're on the list! We'll email you when we launch.</div>
+        <p class="sub-note">Free to join waitlist &nbsp;·&nbsp; 50% off for first 50 members &nbsp;·&nbsp; No spam</p>
+    </div>
+
+    <hr />
+
+    <div class="features">
+        <div class="feature-card">
+            <div class="feat-icon" style="background:#e8f0fe;">✍️</div>
+            <h3>AI writes the posts</h3>
+            <p>Trained on high-performing LinkedIn content. Just enter the client's industry and tone.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feat-icon" style="background:#e6f4ea;">⏰</div>
+            <h3>Auto-scheduled daily</h3>
+            <p>Posts go out at the best time each day. No reminders, no manual publishing.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feat-icon" style="background:#fff8e1;">🏢</div>
+            <h3>Manage all clients</h3>
+            <p>One dashboard for every client account. Add unlimited profiles.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feat-icon" style="background:#fce8e6;">⭐</div>
+            <h3>Built for agencies</h3>
+            <p>Priced per agency, not per client. Scales as you grow without extra cost.</p>
+        </div>
+    </div>
+
+    <div class="social">
+        <p class="social-title">What agency owners are saying</p>
+        <div class="testimonials">
+            <div class="tcard">
+                <p>"Writing LinkedIn posts for 12 clients was eating my whole week. This would save me 10+ hours
+                    monthly."</p>
+                <div class="tcard-author">
+                    <div class="avatar">JM</div>
+                    <div>
+                        <div class="tcard-name">James M.</div>
+                        <div class="tcard-role">Agency owner, UK</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tcard">
+                <p>"My clients keep asking for consistent LinkedIn presence but I never have time to deliver. Finally a
+                    solution."</p>
+                <div class="tcard-author">
+                    <div class="avatar">SR</div>
+                    <div>
+                        <div class="tcard-name">Sara R.</div>
+                        <div class="tcard-role">Marketing consultant, US</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tcard">
+                <p>"If the AI quality is good this is an instant yes. LinkedIn is the hardest channel to stay consistent
+                    on."</p>
+                <div class="tcard-author">
+                    <div class="avatar">AK</div>
+                    <div>
+                        <div class="tcard-name">Ali K.</div>
+                        <div class="tcard-role">Digital agency, AU</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        PostFlow AI &nbsp;·&nbsp; hassantariq1433@gmail.com &nbsp;·&nbsp; Built for marketing agencies
+    </div>
+
+    <script>
+        function handleSubmit() {
+            var email = document.getElementById('emailInput').value.trim();
+            if (!email || !email.includes('@')) {
+                document.getElementById('emailInput').style.borderColor = 'red';
+                return;
+            }
+            document.getElementById('emailInput').style.borderColor = '';
+            document.getElementById('successMsg').style.display = 'block';
+            document.getElementById('emailInput').value = '';
+            document.querySelector('.form-row').style.display = 'none';
+        }
+    </script>
+
+</body>
+
+</html>
